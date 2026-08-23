@@ -1,3 +1,82 @@
-# Project reference documents should not be committed.
+# ==========================================
+# Healthcare Appointment Manager
+# Git Ignore
+# ==========================================
+
+# ---------- Environment Variables ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Node.js ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Build / Distribution ----------
+dist/
+build/
+out/
+coverage/
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- OS Files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- IDE / Editors ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Temporary Files ----------
+tmp/
+temp/
+*.tmp
+*.temp
+
+# ---------- Database / Local Data ----------
+*.sqlite
+*.sqlite3
+*.db
+
+# ---------- Project Documentation PDF ----------
 *.pdf
-*.PDF
+
+# ---------- Certificates / Keys ----------
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ---------- Test / Cache ----------
+.nyc_output/
+.eslintcache
+.cache/
+.parcel-cache/
+
+# ---------- Vercel ----------
+.vercel/
+
+# ---------- Prisma ----------
+# Keep Prisma schema and migrations tracked.
+# Ignore generated Prisma client if needed.
+# node_modules/.prisma/
+# node_modules/@prisma/client/
+
+# ---------- Redis ----------
+dump.rdb
+
+# ---------- Miscellaneous ----------
+.Dockerfile
+*.bak
+*.backup
