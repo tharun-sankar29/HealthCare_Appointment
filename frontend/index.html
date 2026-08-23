@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Appointment Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Healthcare Appointment Manager</h1>
+            <p>Select how you want to continue</p>
+        </div>
+
+        <div class="role-container">
+
+            <!-- Patient -->
+            <div class="role-card">
+                <div class="icon">👤</div>
+                <h2>Patient</h2>
+                <p>Book appointments, manage your visits and view your medical summaries.</p>
+                <button onclick="window.location.href='patient-login.html'">
+                    Continue as Patient
+                </button>
+            </div>
+
+            <!-- Doctor -->
+            <div class="role-card">
+                <div class="icon">👨‍⚕️</div>
+                <h2>Doctor</h2>
+                <p>View appointments, patient symptoms and manage consultation notes.</p>
+                <button onclick="window.location.href='doctor-login.html'">
+                    Continue as Doctor
+                </button>
+            </div>
+
+            <!-- Admin -->
+            <div class="role-card">
+                <div class="icon">⚙️</div>
+                <h2>Admin</h2>
+                <p>Manage doctors, working hours, appointment slots and leave days.</p>
+                <button onclick="window.location.href='admin-login.html'">
+                    Continue as Admin
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>

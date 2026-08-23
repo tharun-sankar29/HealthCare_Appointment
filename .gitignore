@@ -1,0 +1,3 @@
+# Project reference documents should not be committed.
+*.pdf
+*.PDF

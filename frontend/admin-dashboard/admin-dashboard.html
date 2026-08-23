@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>HealthCare</h2>
+            <p>Appointment Manager</p>
+        </div>
+
+        <nav>
+
+            <button
+                class="nav-btn active"
+                onclick="showSection('dashboard')">
+
+                Dashboard
+
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('doctors')">
+
+                Doctors
+
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('patients')">
+
+                Patients
+
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('appointments')">
+
+                Appointments
+
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('leave')">
+
+                Leave Management
+
+            </button>
+
+        </nav>
+
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Manage doctors, patients and appointments
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="profile-circle">
+                    A
+                </div>
+
+                <span>Administrator</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboard"
+            class="section active">
+
+            <div class="welcome">
+
+                <h2>Welcome, Administrator 👋</h2>
+
+                <p>
+                    Manage your healthcare appointment system.
+                </p>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👨‍⚕️
+                    </div>
+
+                    <div>
+                        <h3>24</h3>
+                        <p>Total Doctors</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                    <div>
+                        <h3>580</h3>
+                        <p>Total Patients</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📅
+                    </div>
+
+                    <div>
+                        <h3>126</h3>
+                        <p>Appointments</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        <h3>7</h3>
+                        <p>Pending Requests</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="quick-actions">
+
+                <div
+                    class="action-card"
+                    onclick="showSection('doctors')">
+
+                    <div class="action-icon">
+                        👨‍⚕️
+                    </div>
+
+                    <h3>Manage Doctors</h3>
+
+                    <p>
+                        Add and manage doctor profiles.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="action-card"
+                    onclick="showSection('patients')">
+
+                    <div class="action-icon">
+                        👥
+                    </div>
+
+                    <h3>View Patients</h3>
+
+                    <p>
+                        View registered patients.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="action-card"
+                    onclick="showSection('appointments')">
+
+                    <div class="action-icon">
+                        📅
+                    </div>
+
+                    <h3>Appointments</h3>
+
+                    <p>
+                        Monitor appointments.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="action-card"
+                    onclick="showSection('leave')">
+
+                    <div class="action-icon">
+                        🗓️
+                    </div>
+
+                    <h3>Leave Management</h3>
+
+                    <p>
+                        Manage doctor leave days.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DOCTORS ================= -->
+
+        <section
+            id="doctors"
+            class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Doctor Management</h2>
+
+                    <p>
+                        Add and manage doctor profiles.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="openDoctorForm()">
+
+                    + Add Doctor
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="doctorSearch"
+                    placeholder="Search doctor..."
+                    onkeyup="searchDoctors()">
+
+            </div>
+
+
+            <!-- DOCTOR TABLE -->
+
+            <div class="card">
+
+                <div class="doctor-table">
+
+                    <div class="table-header">
+
+                        <span>Doctor</span>
+                        <span>Specialization</span>
+                        <span>Working Hours</span>
+                        <span>Slot</span>
+                        <span>Action</span>
+
+                    </div>
+
+
+                    <div
+                        class="table-row doctor-row"
+                        data-name="john smith">
+
+                        <div class="doctor-name">
+
+                            <div class="doctor-avatar">
+                                JS
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Dr. John Smith
+                                </strong>
+
+                                <small>
+                                    john@example.com
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <span>
+                            Cardiologist
+                        </span>
+
+
+                        <span>
+                            09:00 AM - 05:00 PM
+                        </span>
+
+
+                        <span>
+                            30 min
+                        </span>
+
+
+                        <div class="actions">
+
+                            <button
+                                class="edit-btn"
+                                onclick="editDoctor('Dr. John Smith')">
+
+                                Edit
+
+                            </button>
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteDoctor('Dr. John Smith')">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="table-row doctor-row"
+                        data-name="sarah wilson">
+
+                        <div class="doctor-name">
+
+                            <div class="doctor-avatar">
+                                SW
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Dr. Sarah Wilson
+                                </strong>
+
+                                <small>
+                                    sarah@example.com
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <span>
+                            Dermatologist
+                        </span>
+
+
+                        <span>
+                            10:00 AM - 06:00 PM
+                        </span>
+
+
+                        <span>
+                            30 min
+                        </span>
+
+
+                        <div class="actions">
+
+                            <button
+                                class="edit-btn"
+                                onclick="editDoctor('Dr. Sarah Wilson')">
+
+                                Edit
+
+                            </button>
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteDoctor('Dr. Sarah Wilson')">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="table-row doctor-row"
+                        data-name="michael brown">
+
+                        <div class="doctor-name">
+
+                            <div class="doctor-avatar">
+                                MB
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Dr. Michael Brown
+                                </strong>
+
+                                <small>
+                                    michael@example.com
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <span>
+                            Neurologist
+                        </span>
+
+
+                        <span>
+                            09:30 AM - 04:30 PM
+                        </span>
+
+
+                        <span>
+                            45 min
+                        </span>
+
+
+                        <div class="actions">
+
+                            <button
+                                class="edit-btn"
+                                onclick="editDoctor('Dr. Michael Brown')">
+
+                                Edit
+
+                            </button>
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteDoctor('Dr. Michael Brown')">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADD DOCTOR ================= -->
+
+        <section
+            id="doctor-form"
+            class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Add Doctor</h2>
+
+                    <p>
+                        Create a new doctor profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card form-card">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Doctor Name</label>
+
+                        <input
+                            type="text"
+                            id="doctorName"
+                            placeholder="Enter doctor name">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            id="doctorEmail"
+                            placeholder="Enter email">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Specialization</label>
+
+                        <select id="doctorSpecialization">
+
+                            <option value="">
+                                Select specialization
+                            </option>
+
+                            <option>
+                                Cardiologist
+                            </option>
+
+                            <option>
+                                Dermatologist
+                            </option>
+
+                            <option>
+                                Neurologist
+                            </option>
+
+                            <option>
+                                General Physician
+                            </option>
+
+                            <option>
+                                Orthopedic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Phone</label>
+
+                        <input
+                            type="text"
+                            id="doctorPhone"
+                            placeholder="Enter phone number">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Working Start Time</label>
+
+                        <input
+                            type="time"
+                            id="startTime">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Working End Time</label>
+
+                        <input
+                            type="time"
+                            id="endTime">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Slot Duration</label>
+
+                        <select id="slotDuration">
+
+                            <option value="">
+                                Select duration
+                            </option>
+
+                            <option value="15">
+                                15 Minutes
+                            </option>
+
+                            <option value="30">
+                                30 Minutes
+                            </option>
+
+                            <option value="45">
+                                45 Minutes
+                            </option>
+
+                            <option value="60">
+                                60 Minutes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        class="secondary-btn"
+                        onclick="showSection('doctors')">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="saveDoctor()">
+
+                        Save Doctor
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PATIENTS ================= -->
+
+        <section
+            id="patients"
+            class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Patients</h2>
+
+                    <p>
+                        View registered patients.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="patientSearch"
+                    placeholder="Search patient..."
+                    onkeyup="searchPatients()">
+
+            </div>
+
+
+            <div class="patient-grid">
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        TS
+                    </div>
+
+                    <h3>
+                        Tharun Sankar
+                    </h3>
+
+                    <p>
+                        tharun@example.com
+                    </p>
+
+                    <p>
+                        24 years old
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewPatient('Tharun Sankar')">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        AK
+                    </div>
+
+                    <h3>
+                        Arun Kumar
+                    </h3>
+
+                    <p>
+                        arun@example.com
+                    </p>
+
+                    <p>
+                        31 years old
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewPatient('Arun Kumar')">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        PM
+                    </div>
+
+                    <h3>
+                        Priya Menon
+                    </h3>
+
+                    <p>
+                        priya@example.com
+                    </p>
+
+                    <p>
+                        28 years old
+                    </p>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewPatient('Priya Menon')">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= APPOINTMENTS ================= -->
+
+        <section
+            id="appointments"
+            class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Appointments</h2>
+
+                    <p>
+                        Monitor all appointments.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="appointment-table">
+
+                    <div class="table-header">
+
+                        <span>Patient</span>
+                        <span>Doctor</span>
+                        <span>Date</span>
+                        <span>Time</span>
+                        <span>Status</span>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <span>
+                            Tharun Sankar
+                        </span>
+
+                        <span>
+                            Dr. John Smith
+                        </span>
+
+                        <span>
+                            23 Aug 2026
+                        </span>
+
+                        <span>
+                            10:30 AM
+                        </span>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <span>
+                            Arun Kumar
+                        </span>
+
+                        <span>
+                            Dr. Sarah Wilson
+                        </span>
+
+                        <span>
+                            24 Aug 2026
+                        </span>
+
+                        <span>
+                            11:30 AM
+                        </span>
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <span>
+                            Priya Menon
+                        </span>
+
+                        <span>
+                            Dr. Michael Brown
+                        </span>
+
+                        <span>
+                            25 Aug 2026
+                        </span>
+
+                        <span>
+                            02:00 PM
+                        </span>
+
+                        <span class="status completed">
+                            Completed
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEAVE ================= -->
+
+        <section
+            id="leave"
+            class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Doctor Leave Management</h2>
+
+                    <p>
+                        Manage doctor leave days.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Add Doctor Leave</h3>
+
+
+                <div class="leave-form">
+
+                    <div class="form-group">
+
+                        <label>
+                            Doctor
+                        </label>
+
+                        <select id="leaveDoctor">
+
+                            <option>
+                                Dr. John Smith
+                            </option>
+
+                            <option>
+                                Dr. Sarah Wilson
+                            </option>
+
+                            <option>
+                                Dr. Michael Brown
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Leave Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="leaveDate">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Reason
+                        </label>
+
+                        <input
+                            type="text"
+                            id="leaveReason"
+                            placeholder="Reason for leave">
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        onclick="addLeave()">
+
+                        Add Leave
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Leave List -->
+
+            <div class="card">
+
+                <h3>Scheduled Leave</h3>
+
+
+                <div id="leaveList">
+
+                    <div class="leave-item">
+
+                        <div>
+
+                            <strong>
+                                Dr. John Smith
+                            </strong>
+
+                            <p>
+                                28 Aug 2026
+                            </p>
+
+                        </div>
+
+                        <span>
+                            Personal Leave
+                        </span>
+
+                        <button
+                            class="delete-btn"
+                            onclick="this.parentElement.remove()">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="leave-item">
+
+                        <div>
+
+                            <strong>
+                                Dr. Sarah Wilson
+                            </strong>
+
+                            <p>
+                                30 Aug 2026
+                            </p>
+
+                        </div>
+
+                        <span>
+                            Conference
+                        </span>
+
+                        <button
+                            class="delete-btn"
+                            onclick="this.parentElement.remove()">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>

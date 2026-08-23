@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard</title>
+
+    <link rel="stylesheet" href="patient-dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>HealthCare</h2>
+            <p>Appointment Manager</p>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('dashboard')">
+                Dashboard
+            </button>
+
+            <button class="nav-btn" onclick="showSection('doctors')">
+                Find Doctor
+            </button>
+
+            <button class="nav-btn" onclick="showSection('appointments')">
+                My Appointments
+            </button>
+
+            <button class="nav-btn" onclick="showSection('history')">
+                Medical History
+            </button>
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Manage your healthcare appointments</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-circle">P</div>
+                <span>Patient</span>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+
+            <div class="welcome">
+                <h2>Welcome back, Patient 👋</h2>
+                <p>Here is an overview of your appointments.</p>
+            </div>
+
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+
+                <div class="action-card" onclick="showSection('doctors')">
+                    <div class="action-icon">🔍</div>
+                    <h3>Find a Doctor</h3>
+                    <p>Search doctors by specialization</p>
+                </div>
+
+                <div class="action-card" onclick="showSection('doctors')">
+                    <div class="action-icon">📅</div>
+                    <h3>Book Appointment</h3>
+                    <p>Choose a doctor and available slot</p>
+                </div>
+
+                <div class="action-card" onclick="showSection('appointments')">
+                    <div class="action-icon">📋</div>
+                    <h3>My Appointments</h3>
+                    <p>View your upcoming appointments</p>
+                </div>
+
+            </div>
+
+
+            <!-- Upcoming Appointment -->
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Upcoming Appointment</h2>
+                    <button onclick="showSection('appointments')">
+                        View All
+                    </button>
+                </div>
+
+                <div class="appointment">
+
+                    <div class="doctor-avatar">
+                        DR
+                    </div>
+
+                    <div class="appointment-info">
+                        <h3>Dr. John Smith</h3>
+                        <p>Cardiologist</p>
+                    </div>
+
+                    <div class="appointment-date">
+                        <strong>25 Aug 2026</strong>
+                        <span>10:30 AM</span>
+                    </div>
+
+                    <button class="view-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Find Doctor Section -->
+        <section id="doctors" class="section">
+
+            <div class="section-title">
+                <h2>Find a Doctor</h2>
+                <p>Search for doctors by specialization</p>
+            </div>
+
+
+            <!-- Search -->
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="doctorSearch"
+                    placeholder="Search doctor or specialization..."
+                    onkeyup="searchDoctors()"
+                >
+
+                <select id="specialization" onchange="searchDoctors()">
+
+                    <option value="all">All Specializations</option>
+
+                    <option value="cardiologist">
+                        Cardiologist
+                    </option>
+
+                    <option value="dermatologist">
+                        Dermatologist
+                    </option>
+
+                    <option value="neurologist">
+                        Neurologist
+                    </option>
+
+                    <option value="general">
+                        General Physician
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Doctors -->
+            <div class="doctor-grid" id="doctorGrid">
+
+                <div class="doctor-card" data-specialization="cardiologist">
+
+                    <div class="doctor-image">
+                        DR
+                    </div>
+
+                    <h3>Dr. John Smith</h3>
+
+                    <p class="specialization">
+                        Cardiologist
+                    </p>
+
+                    <p>⭐ 4.8</p>
+
+                    <button onclick="bookAppointment('Dr. John Smith')">
+                        Book Appointment
+                    </button>
+
+                </div>
+
+
+                <div class="doctor-card" data-specialization="dermatologist">
+
+                    <div class="doctor-image">
+                        DR
+                    </div>
+
+                    <h3>Dr. Sarah Wilson</h3>
+
+                    <p class="specialization">
+                        Dermatologist
+                    </p>
+
+                    <p>⭐ 4.7</p>
+
+                    <button onclick="bookAppointment('Dr. Sarah Wilson')">
+                        Book Appointment
+                    </button>
+
+                </div>
+
+
+                <div class="doctor-card" data-specialization="neurologist">
+
+                    <div class="doctor-image">
+                        DR
+                    </div>
+
+                    <h3>Dr. Michael Brown</h3>
+
+                    <p class="specialization">
+                        Neurologist
+                    </p>
+
+                    <p>⭐ 4.9</p>
+
+                    <button onclick="bookAppointment('Dr. Michael Brown')">
+                        Book Appointment
+                    </button>
+
+                </div>
+
+
+                <div class="doctor-card" data-specialization="general">
+
+                    <div class="doctor-image">
+                        DR
+                    </div>
+
+                    <h3>Dr. Emily Davis</h3>
+
+                    <p class="specialization">
+                        General Physician
+                    </p>
+
+                    <p>⭐ 4.6</p>
+
+                    <button onclick="bookAppointment('Dr. Emily Davis')">
+                        Book Appointment
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="section">
+
+            <div class="section-title">
+                <h2>My Appointments</h2>
+                <p>View and manage your appointments</p>
+            </div>
+
+
+            <div class="card">
+
+                <div class="appointment">
+
+                    <div class="doctor-avatar">
+                        DR
+                    </div>
+
+                    <div class="appointment-info">
+                        <h3>Dr. John Smith</h3>
+                        <p>Cardiologist</p>
+                    </div>
+
+                    <div class="appointment-date">
+                        <strong>25 Aug 2026</strong>
+                        <span>10:30 AM</span>
+                    </div>
+
+                    <span class="status">
+                        Confirmed
+                    </span>
+
+                    <button class="cancel-btn" onclick="cancelAppointment()">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Medical History -->
+        <section id="history" class="section">
+
+            <div class="section-title">
+                <h2>Medical History</h2>
+                <p>Your previous appointments and records</p>
+            </div>
+
+
+            <div class="card">
+
+                <div class="history-item">
+
+                    <div>
+                        <h3>Dr. Sarah Wilson</h3>
+                        <p>Dermatologist</p>
+                    </div>
+
+                    <div>
+                        <strong>10 Aug 2026</strong>
+                    </div>
+
+                    <button class="view-btn">
+                        View
+                    </button>
+
+                </div>
+
+
+                <div class="history-item">
+
+                    <div>
+                        <h3>Dr. Emily Davis</h3>
+                        <p>General Physician</p>
+                    </div>
+
+                    <div>
+                        <strong>02 Jul 2026</strong>
+                    </div>
+
+                    <button class="view-btn">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="patient-dashboard.js"></script>
+
+</body>
+</html>

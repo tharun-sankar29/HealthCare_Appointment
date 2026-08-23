@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="doctor-dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>HealthCare</h2>
+            <p>Appointment Manager</p>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active"
+                    onclick="showSection('dashboard')">
+                Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('appointments')">
+                Appointments
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('patients')">
+                Patients
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('profile')">
+                My Profile
+            </button>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div>
+                <h1>Doctor Dashboard</h1>
+                <p>Manage your appointments and patients</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-circle">
+                    DR
+                </div>
+
+                <span>Dr. John Smith</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="section active">
+
+            <div class="welcome">
+
+                <h2>Good morning, Dr. John 👋</h2>
+
+                <p>
+                    Here is your schedule for today.
+                </p>
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📅
+                    </div>
+
+                    <div>
+                        <h3>8</h3>
+                        <p>Today's Appointments</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                    <div>
+                        <h3>32</h3>
+                        <p>Total Patients</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+                        <h3>3</h3>
+                        <p>Pending Visits</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Today's Appointments -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>Today's Appointments</h2>
+
+                    <button onclick="showSection('appointments')">
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div class="appointment-list">
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">
+                            TS
+                        </div>
+
+                        <div class="patient-info">
+
+                            <h3>Tharun Sankar</h3>
+
+                            <p>Regular Consultation</p>
+
+                        </div>
+
+                        <div class="appointment-time">
+
+                            <strong>10:30 AM</strong>
+
+                            <span>Today</span>
+
+                        </div>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                        <button
+                            class="consult-btn"
+                            onclick="openConsultation('Tharun Sankar')">
+
+                            Consultation
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">
+                            AK
+                        </div>
+
+                        <div class="patient-info">
+
+                            <h3>Arun Kumar</h3>
+
+                            <p>Follow-up</p>
+
+                        </div>
+
+                        <div class="appointment-time">
+
+                            <strong>11:30 AM</strong>
+
+                            <span>Today</span>
+
+                        </div>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                        <button
+                            class="consult-btn"
+                            onclick="openConsultation('Arun Kumar')">
+
+                            Consultation
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">
+                            PM
+                        </div>
+
+                        <div class="patient-info">
+
+                            <h3>Priya Menon</h3>
+
+                            <p>New Patient</p>
+
+                        </div>
+
+                        <div class="appointment-time">
+
+                            <strong>12:30 PM</strong>
+
+                            <span>Today</span>
+
+                        </div>
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                        <button
+                            class="consult-btn"
+                            onclick="openConsultation('Priya Menon')">
+
+                            Consultation
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= APPOINTMENTS ================= -->
+
+        <section id="appointments" class="section">
+
+            <div class="section-title">
+
+                <h2>Appointments</h2>
+
+                <p>
+                    View your upcoming and completed appointments.
+                </p>
+
+            </div>
+
+
+            <div class="filters">
+
+                <button
+                    class="filter-btn active"
+                    onclick="filterAppointments('all')">
+
+                    All
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterAppointments('today')">
+
+                    Today
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterAppointments('upcoming')">
+
+                    Upcoming
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterAppointments('completed')">
+
+                    Completed
+
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="appointment-table">
+
+                    <div class="table-header">
+
+                        <span>Patient</span>
+                        <span>Date</span>
+                        <span>Time</span>
+                        <span>Status</span>
+                        <span>Action</span>
+
+                    </div>
+
+
+                    <div class="table-row appointment-row"
+                         data-type="today">
+
+                        <span>
+                            <strong>Tharun Sankar</strong>
+                        </span>
+
+                        <span>23 Aug 2026</span>
+
+                        <span>10:30 AM</span>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                        <button
+                            class="small-btn"
+                            onclick="openConsultation('Tharun Sankar')">
+
+                            View
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-row appointment-row"
+                         data-type="upcoming">
+
+                        <span>
+                            <strong>Arun Kumar</strong>
+                        </span>
+
+                        <span>24 Aug 2026</span>
+
+                        <span>11:30 AM</span>
+
+                        <span class="status confirmed">
+                            Confirmed
+                        </span>
+
+                        <button
+                            class="small-btn"
+                            onclick="openConsultation('Arun Kumar')">
+
+                            View
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-row appointment-row"
+                         data-type="completed">
+
+                        <span>
+                            <strong>Priya Menon</strong>
+                        </span>
+
+                        <span>20 Aug 2026</span>
+
+                        <span>09:30 AM</span>
+
+                        <span class="status completed">
+                            Completed
+                        </span>
+
+                        <button
+                            class="small-btn"
+                            onclick="openConsultation('Priya Menon')">
+
+                            View
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PATIENTS ================= -->
+
+        <section id="patients" class="section">
+
+            <div class="section-title">
+
+                <h2>My Patients</h2>
+
+                <p>
+                    View patients who have appointments with you.
+                </p>
+
+            </div>
+
+
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="patientSearch"
+                    placeholder="Search patient..."
+                    onkeyup="searchPatients()">
+
+            </div>
+
+
+            <div class="patient-grid">
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        TS
+                    </div>
+
+                    <h3>Tharun Sankar</h3>
+
+                    <p>Age: 24</p>
+
+                    <p>Last Visit: 10 Aug 2026</p>
+
+                    <button onclick="viewPatient('Tharun Sankar')">
+                        View Patient
+                    </button>
+
+                </div>
+
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        AK
+                    </div>
+
+                    <h3>Arun Kumar</h3>
+
+                    <p>Age: 31</p>
+
+                    <p>Last Visit: 05 Aug 2026</p>
+
+                    <button onclick="viewPatient('Arun Kumar')">
+                        View Patient
+                    </button>
+
+                </div>
+
+
+                <div class="patient-card">
+
+                    <div class="large-avatar">
+                        PM
+                    </div>
+
+                    <h3>Priya Menon</h3>
+
+                    <p>Age: 28</p>
+
+                    <p>Last Visit: 20 Aug 2026</p>
+
+                    <button onclick="viewPatient('Priya Menon')">
+                        View Patient
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section id="profile" class="section">
+
+            <div class="section-title">
+
+                <h2>My Profile</h2>
+
+                <p>
+                    Manage your professional information.
+                </p>
+
+            </div>
+
+
+            <div class="card profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-big">
+                        DR
+                    </div>
+
+                    <div>
+
+                        <h2>Dr. John Smith</h2>
+
+                        <p>Cardiologist</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            value="Dr. John Smith">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            value="doctor@example.com">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Specialization</label>
+
+                        <input
+                            type="text"
+                            value="Cardiologist">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Phone</label>
+
+                        <input
+                            type="text"
+                            value="+91 9876543210">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Working Hours</label>
+
+                        <input
+                            type="text"
+                            value="09:00 AM - 05:00 PM">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Slot Duration</label>
+
+                        <select>
+
+                            <option>15 Minutes</option>
+                            <option selected>30 Minutes</option>
+                            <option>45 Minutes</option>
+                            <option>60 Minutes</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="save-btn"
+                    onclick="saveProfile()">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONSULTATION ================= -->
+
+        <section id="consultation" class="section">
+
+            <div class="section-title">
+
+                <h2>Patient Consultation</h2>
+
+                <p id="consultationPatient">
+                    Patient details
+                </p>
+
+            </div>
+
+
+            <!-- Patient Symptoms -->
+
+            <div class="card">
+
+                <h2>Patient Symptoms</h2>
+
+                <div class="symptoms-box">
+
+                    <p>
+                        Patient reported chest discomfort,
+                        mild headache and tiredness for the
+                        last two days.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI Summary -->
+
+            <div class="card">
+
+                <div class="ai-title">
+
+                    <div>
+                        <h2>AI Pre-Visit Summary</h2>
+
+                        <p>
+                            Generated from the patient's
+                            symptom information.
+                        </p>
+                    </div>
+
+                    <span class="urgency medium">
+                        Medium Urgency
+                    </span>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h3>Chief Complaint</h3>
+
+                    <p>
+                        Patient reports chest discomfort
+                        accompanied by mild headache and
+                        fatigue.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h3>Suggested Questions</h3>
+
+                    <ol>
+
+                        <li>
+                            When did the chest discomfort begin?
+                        </li>
+
+                        <li>
+                            Does the discomfort increase
+                            during physical activity?
+                        </li>
+
+                        <li>
+                            Are there any other associated symptoms?
+                        </li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+
+            <!-- Doctor Notes -->
+
+            <div class="card">
+
+                <h2>Consultation Notes</h2>
+
+                <textarea
+                    id="doctorNotes"
+                    placeholder="Enter clinical notes...">
+                </textarea>
+
+            </div>
+
+
+            <!-- Prescription -->
+
+            <div class="card">
+
+                <h2>Prescription</h2>
+
+                <div class="prescription-form">
+
+                    <input
+                        type="text"
+                        id="medicine"
+                        placeholder="Medicine name">
+
+                    <input
+                        type="text"
+                        id="dosage"
+                        placeholder="Dosage">
+
+                    <select id="frequency">
+
+                        <option value="">
+                            Frequency
+                        </option>
+
+                        <option>
+                            Once a day
+                        </option>
+
+                        <option>
+                            Twice a day
+                        </option>
+
+                        <option>
+                            Three times a day
+                        </option>
+
+                        <option>
+                            As needed
+                        </option>
+
+                    </select>
+
+                    <button onclick="addMedicine()">
+                        Add
+                    </button>
+
+                </div>
+
+
+                <div id="medicineList"></div>
+
+            </div>
+
+
+            <div class="consultation-actions">
+
+                <button
+                    class="back-btn"
+                    onclick="showSection('appointments')">
+
+                    Back
+
+                </button>
+
+                <button
+                    class="complete-btn"
+                    onclick="completeConsultation()">
+
+                    Complete Consultation
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="doctor-dashboard.js"></script>
+
+</body>
+
+</html>
